@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Civics Quest — Playable Study RPG</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8;--gold:#f6c85f}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:radial-gradient(1200px 600px at 10% 10%, #071428 0%, var(--bg) 35%), linear-gradient(180deg,#021223 0%, #071122 100%);color:#e6eef6}
+    .wrap{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:320px 1fr;gap:18px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#022}
+
+    label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+    select,input[type=text]{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{background:linear-gradient(90deg,var(--accent),#60a5fa);border:none;padding:8px 12px;border-radius:9px;color:#012;font-weight:700;cursor:pointer}
+    .muted{color:var(--muted)}
+
+    .stat{display:flex;align-items:center;gap:10px}
+    .progress{height:10px;background:rgba(255,255,255,0.05);border-radius:10px;overflow:hidden;width:100%}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#fca5a5);width:0%}
+
+    .log{max-height:300px;overflow:auto;padding-top:8px}
+    .entry{padding:8px;border-radius:8px;margin-bottom:8px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);font-size:14px}
+
+    .play-area{padding:10px}
+    .quest{margin-bottom:12px}
+    .choices button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;border:1px solid rgba(255,255,255,0.03);color:inherit}
+
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    .row{display:flex;gap:8px;align-items:center}
+    .center{display:flex;align-items:center;justify-content:center}
+
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}.card{padding:12px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" id="avatar">G</div>
+      <div>
+        <h1>Civics Quest — Playable Study RPG</h1>
+        <div class="subtitle">Choose a class, accept quests, answer challenges & level up. Progress saves in your browser.</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="card" style="min-height:360px;">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <div>
+            <div id="playerName" style="font-weight:700;font-size:18px">Player</div>
+            <div class="small" id="playerTitle">Novice — Student of Civitas</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">XP</div>
+            <div class="stat" style="width:160px">
+              <div class="progress"><i id="xpBar"></i></div>
+              <div style="min-width:36px;text-align:right;font-weight:700" id="xpNum">0</div>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none;height:10px;opacity:0.02">
+
+        <div>
+          <label for="classSelect">Choose your class</label>
+          <select id="classSelect">
+            <option value="Legislator">Legislator — crafts laws</option>
+            <option value="Judge">Judge — resolves disputes</option>
+            <option value="Citizen">Citizen — defends rights</option>
+            <option value="President">President — leads the executive</option>
+          </select>
+
+          <label for="nameInput">Guardian name</label>
+          <input id="nameInput" type="text" placeholder="Enter your name (e.g. Ari)" />
+
+          <div style="margin-top:10px" class="row">
+            <button id="newGame">Start New Game</button>
+            <button id="saveBtn">Save</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small">Crystals</div>
+            <div class="row" style="margin-top:6px">
+              <div class="small">Constitution: <span id="cC">✖</span></div>
+              <div class="small">Balance: <span id="cB">✖</span></div>
+              <div class="small">Liberty: <span id="cL">✖</span></div>
+              <div class="small">Democracy: <span id="cD">✖</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border:none;height:10px;opacity:0.02">
+
+        <div>
+          <div class="small">Level & Titles</div>
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+            <div class="small">Novice 0–500</div>
+            <div class="small">Apprentice 500–1000</div>
+            <div class="small">Guardian 1000–1500</div>
+            <div class="small">Champion 1500–2000</div>
+            <div class="small">Master 2000–2500</div>
+          </div>
+        </div>
+
+        <hr style="border:none;height:10px;opacity:0.02">
+
+        <div>
+          <div class="small">Game Log</div>
+          <div class="log" id="log">
+            <!-- dynamic entries -->
+          </div>
+        </div>
+
+      </aside>
+
+      <main class="card play-area">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <div class="small">Current Quest</div>
+            <div id="questTitle" style="font-weight:700;font-size:16px">Welcome to Civitas</div>
+            <div class="small" id="questSubtitle">Pick a mission and prove your knowledge — don't worry, you can retry.</div>
+          </div>
+          <div class="row">
+            <button id="quickQuest">Quick Quest</button>
+            <button id="boss">Boss Battle</button>
+          </div>
+        </div>
+
+        <div id="playbox">
+          <div class="small" style="margin-bottom:8px">Choose a quest type</div>
+          <div class="row" style="gap:12px;margin-bottom:12px">
+            <button data-quest="constitution" class="qbtn">Constitution Forge</button>
+            <button data-quest="powers" class="qbtn">Separation of Powers</button>
+            <button data-quest="rights" class="qbtn">Rights Realm</button>
+            <button data-quest="elections" class="qbtn">Elections Arena</button>
+          </div>
+
+          <div id="questArea"></div>
+        </div>
+
+        <hr style="border:none;height:10px;opacity:0.02;margin-top:12px">
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="inventoryBtn">View Inventory / Crystals</button>
+          <button id="exportBtn">Export Progress (.json)</button>
+          <button id="importBtn">Import Progress</button>
+          <input id="importFile" type="file" style="display:none" accept="application/json" />
+        </div>
+
+      </main>
+    </div>
+
+    <footer class="center">
+      <div class="small">Tip: play a few Quick Quests to earn XP fast. Start a Boss Battle when you have at least 300 XP. Progress auto-saves when you click Save.</div>
+    </footer>
+  </div>
+
+<script>
+// --- CORE GAME DATA & UTILS ---
+const DATA = {
+  quests: {
+    constitution: [
+      {q:'Name one problem the Articles of Confederation caused', choices:['Weak central government','Too strong central government','No states existed','No taxes allowed'], a:0, xp:25},
+      {q:'Write the 6 goals (short) of the Preamble — how many can you name?', choices:['Preamble list challenge — type answer'], a:null, xp:30, freeText:true},
+      {q:'Which document replaced the Articles?', choices:['Constitution','Bill of Rights','Federalist Papers','Declaration of Independence'], a:0, xp:20}
+    ],
+    powers: [
+      {q:'Which branch makes laws?', choices:['Legislative','Executive','Judicial','All of the above'], a:0, xp:15},
+      {q:'Who can veto a bill?', choices:['President','Supreme Court','Congress','State Governor'], a:0, xp:20},
+      {q:'Which is a judicial check?', choices:['Declare laws unconstitutional','Pass law','Impeach president','Campaign for office'], a:0, xp:20}
+    ],
+    rights: [
+      {q:'Which is NOT a First Amendment freedom?', choices:['Gun ownership','Speech','Press','Religion'], a:0, xp:20},
+      {q:'Which amendment protects against unreasonable searches?', choices:['4th','1st','2nd','5th'], a:0, xp:25},
+      {q:'What does the 6th amendment guarantee?', choices:['Right to speedy trial','Voting rights','Right to bear arms','Free speech'], a:0, xp:25}
+    ],
+    elections: [
+      {q:'The Electoral College directly elects:', choices:['President','Senators','Supreme Court Justices','Senate Leader'], a:0, xp:25},
+      {q:'Which is true about voting?', choices:['It is both a right and a civic duty','Only duty','Only right','Not a right'], a:0, xp:20},
+      {q:'What is a primary election?', choices:['Preliminary to choose party candidate','Final election','A type of court case','A law making process'], a:0, xp:20}
+    ]
+  },
+  bosses: {
+    constitution: {q:'Explain in 2–3 sentences why the Constitution replaced the Articles of Confederation.', xp:100},
+    powers: {q:'Give 3 examples of checks & balances between branches.', xp:100},
+    rights: {q:'Pick one amendment and explain its importance today (2–3 lines).', xp:100},
+    elections: {q:'Explain Electoral College vs Popular Vote (2–3 lines).', xp:100}
+  }
+};
+
+const STATE = {
+  name:'Guardian',
+  cls:'Legislator',
+  xp:0,
+  crystals:{C:false,B:false,L:false,D:false},
+  log:[],
+};
+
+// utils
+function saveState(){localStorage.setItem('civicsQuestSave',JSON.stringify(STATE));addLog('Game saved.');}
+function loadState(){const s=localStorage.getItem('civicsQuestSave');if(s){Object.assign(STATE,JSON.parse(s));renderAll();addLog('Save loaded.');}}
+function exportState(){const blob=new Blob([JSON.stringify(STATE,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='civicsQuestProgress.json';a.click();URL.revokeObjectURL(url);}
+
+function addLog(text){STATE.log.unshift({t:new Date().toLocaleString(),text});renderLog();}
+
+function getTitle(xp){if(xp<500) return 'Novice — Student of Civitas';
+ if(xp<1000) return 'Apprentice — Keeper of Balance';
+ if(xp<1500) return 'Guardian — Protector of Rights';
+ if(xp<2000) return 'Champion — Defender of Democracy';
+ return 'Master — Grand Guardian of Democracy';}
+
+function renderLog(){const el=document.getElementById('log');el.innerHTML='';STATE.log.slice(0,30).forEach(e=>{const d=document.createElement('div');d.className='entry';d.innerHTML=`<div style="font-size:12px;color:var(--muted)">${e.t}</div><div style="margin-top:6px">${e.text}</div>`;el.appendChild(d)});
+}
+
+function renderAll(){document.getElementById('playerName').textContent=STATE.name;document.getElementById('playerTitle').textContent=getTitle(STATE.xp);document.getElementById('xpNum').textContent=STATE.xp;const pct=Math.min(100, Math.round((STATE.xp%500)/5));document.getElementById('xpBar').style.width=pct+'%';document.getElementById('avatar').textContent=STATE.name?STATE.name[0].toUpperCase():'G';
+ document.getElementById('cC').textContent=STATE.crystals.C?'✔':'✖';document.getElementById('cB').textContent=STATE.crystals.B?'✔':'✖';document.getElementById('cL').textContent=STATE.crystals.L?'✔':'✖';document.getElementById('cD').textContent=STATE.crystals.D?'✔':'✖';renderLog();}
+
+// --- GAME ACTIONS ---
+function startNew(){STATE.name = (document.getElementById('nameInput').value.trim() || 'Guardian');STATE.cls = document.getElementById('classSelect').value;STATE.xp = 0;STATE.crystals={C:false,B:false,L:false,D:false};STATE.log = [];addLog(`New game started as ${STATE.name} the ${STATE.cls}.`);renderAll();}
+
+function giveXP(amount,source){STATE.xp += amount; addLog(`Gained ${amount} XP — ${source}`);checkCrystals();renderAll();}
+
+function loseXP(amount,source){STATE.xp = Math.max(0, STATE.xp - amount);addLog(`Lost ${amount} XP — ${source}`);renderAll();}
+
+function checkCrystals(){if(STATE.xp>=100 && !STATE.crystals.C){STATE.crystals.C=true;addLog('You unlocked Constitution Crystal!');}
+ if(STATE.xp>=500 && !STATE.crystals.B){STATE.crystals.B=true;addLog('You unlocked Balance Crystal!');}
+ if(STATE.xp>=1000 && !STATE.crystals.L){STATE.crystals.L=true;addLog('You unlocked Liberty Crystal!');}
+ if(STATE.xp>=1500 && !STATE.crystals.D){STATE.crystals.D=true;addLog('You unlocked Democracy Crystal!');}
+}
+
+// --- UI / Quests ---
+const playbox = document.getElementById('questArea');
+function clearPlay(){playbox.innerHTML='';}
+
+function makeMCQ(item){clearPlay();const div=document.createElement('div');div.className='quest';div.innerHTML=`<div style="font-weight:700;margin-bottom:6px">${item.q}</div>`;
+ const ch=document.createElement('div');ch.className='choices';item.choices.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{if(item.freeText){promptAndCheckFree(item);} else {if(i===item.a){giveXP(item.xp,'Correct answer');addLog('Answered: '+c);} else {loseXP(10,'Incorrect answer');addLog('Wrong: '+c);} clearPlay();}};ch.appendChild(b)});
+ div.appendChild(ch);playbox.appendChild(div);
+}
+
+function promptAndCheckFree(item){const ans=prompt(item.q+"\n(Type your answer and press OK)");if(!ans){addLog('Free-text answer cancelled.');return}
+ // very light judgement: accept any non-empty as correct and award partial XP; user can self-evaluate
+ giveXP(item.xp,'Free-text submission (self-eval)');addLog('Submitted free-text: '+ans.slice(0,80));}
+
+function startQuest(topic){const pool = DATA.quests[topic];if(!pool) return;const item = pool[Math.floor(Math.random()*pool.length)];if(item.freeText){makeFree(item)} else {makeMCQ(item)}
+ document.getElementById('questTitle').textContent = ({constitution:'Constitution Forge',powers:'Separation of Powers',rights:'Rights Realm',elections:'Elections Arena'})[topic] || 'Quest';}
+
+function makeFree(item){clearPlay();const div=document.createElement('div');div.className='quest';div.innerHTML=`<div style="font-weight:700;margin-bottom:8px">${item.q}</div><textarea id="ft" style="width:100%;height:100px;border-radius:8px;padding:8px;background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.04)"></textarea><div style="margin-top:8px" class="row"><button id="submitFree">Submit</button><button id="cancelFree">Cancel</button></div>`;playbox.appendChild(div);
+ document.getElementById('submitFree').onclick = ()=>{const v=document.getElementById('ft').value.trim();if(!v){alert('Write something then submit.');return}giveXP(item.xp,'Free-text quest');addLog('Submitted free-text: '+v.slice(0,80));clearPlay();}
+ document.getElementById('cancelFree').onclick=()=>{addLog('Free-text cancelled.');clearPlay();}
+}
+
+function startBoss(topic){const b = DATA.bosses[topic];if(!b){alert('No boss found.');return}
+ clearPlay();const div=document.createElement('div');div.className='quest';div.innerHTML=`<div style="font-weight:700;margin-bottom:10px">BOSS: ${({constitution:'Constitution Forge',powers:'Separation of Powers',rights:'Rights Realm',elections:'Elections Arena'})[topic]}</div><div style="margin-bottom:8px">${b.q}</div><textarea id="bossAns" style="width:100%;height:120px;border-radius:8px;padding:8px;background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.04)"></textarea><div style="margin-top:8px" class="row"><button id="submitBoss">Submit Boss Answer</button><button id="skipBoss">Skip (lose 20 XP)</button></div>`;playbox.appendChild(div);
+ document.getElementById('submitBoss').onclick=()=>{const v=document.getElementById('bossAns').value.trim();if(!v){alert('Write your answer to submit.');return}
+ giveXP(b.xp,'Boss defeated: '+topic);addLog('Boss answer: '+v.slice(0,120));clearPlay();}
+ document.getElementById('skipBoss').onclick=()=>{loseXP(20,'Skipped boss');clearPlay();}
+}
+
+// quick quest helper
+function quickQuest(){const topics=['constitution','powers','rights','elections'];startQuest(topics[Math.floor(Math.random()*topics.length)]);}
+
+// event wiring
+document.querySelectorAll('.qbtn').forEach(b=>b.onclick=()=>startQuest(b.dataset.quest));
+document.getElementById('newGame').onclick=startNew;
+document.getElementById('saveBtn').onclick=saveState;
+document.getElementById('quickQuest').onclick=quickQuest;
+document.getElementById('boss').onclick=()=>{
+ const topic = prompt('Which boss would you like? (constitution / powers / rights / elections)'); if(!topic) return; if(!['constitution','powers','rights','elections'].includes(topic)) {alert('Pick one of: constitution, powers, rights, elections');return} startBoss(topic);
+}
+
+// inventory / export / import
+document.getElementById('inventoryBtn').onclick=()=>{alert('Crystals:\nConstitution: '+(STATE.crystals.C?'YES':'NO')+'\nBalance: '+(STATE.crystals.B?'YES':'NO')+'\nLiberty: '+(STATE.crystals.L?'YES':'NO')+'\nDemocracy: '+(STATE.crystals.D?'YES':'NO'))}
+document.getElementById('exportBtn').onclick=exportState;
+
+// import handling
+const importFile = document.getElementById('importFile');document.getElementById('importBtn').onclick=()=>importFile.click();importFile.onchange=(e)=>{const f=e.target.files[0];if(!f) return;const reader=new FileReader();reader.onload=(ev)=>{try{const obj=JSON.parse(ev.target.result);Object.assign(STATE,obj);addLog('Imported progress file.');renderAll();}catch(err){alert('Invalid file');}};reader.readAsText(f);}
+
+// initial render & load
+renderAll();loadState();
+
+// keyboard shortcuts for speed play (for practice sessions)
+document.addEventListener('keydown',(e)=>{if(e.key==='q'){quickQuest()} if(e.key==='s' && (e.ctrlKey||e.metaKey)){e.preventDefault();saveState()}})
+
+</script>
+</body>
+</html>
